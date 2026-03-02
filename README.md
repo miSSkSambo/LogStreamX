@@ -23,6 +23,7 @@ It is designed to demonstrate scalable log analytics, parallel workload partitio
 - [Installation](#-installation)
 - [Build Instructions](#-build-instructions)
 - [Usage Guide](#-usage-guide)
+- [Output](#-output)
 - [Benchmark Mode](#-benchmark-mode)
 - [JSON Export](#-json-export)
 - [Project Structure](#-project-structure)
@@ -169,6 +170,10 @@ Example:
 
 ---
 
+# Output
+<img width="960" height="1020" alt="Screenshot 2026-03-02 172114" src="https://github.com/user-attachments/assets/13e1d801-aa88-4160-9451-8911e7d92cdc" />
+
+---
 # 📊 Benchmark Mode
 
 Measure scaling performance:
