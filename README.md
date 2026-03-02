@@ -7,30 +7,31 @@
 ![Optimization](https://img.shields.io/badge/Optimization-O2-red)
 ![Status](https://img.shields.io/badge/Project-Production%20Grade-success)
 
-LogStreamX is a high-performance, multithreaded log processing engine built in modern C++.
+**LogStreamX** is a high-performance, multithreaded log processing engine built in modern C++.
 
-It is designed to demonstrate scalable log analytics, parallel workload partitioning, and performance benchmarking on Linux systems.
+It demonstrates scalable log analytics, parallel workload partitioning, and performance benchmarking on Linux systems.
 
 ---
 
 # 📑 Table of Contents
 
-- [Executive Summary](#-executive-summary)
-- [Key Features](#-key-features)
-- [Technology Stack](#-technology-stack)
-- [Architecture Overview](#-architecture-overview)
-- [Concurrency Design](#-concurrency-design)
-- [Installation](#-installation)
-- [Build Instructions](#-build-instructions)
-- [Usage Guide](#-usage-guide)
-- [Output](#-output)
-- [Benchmark Mode](#-benchmark-mode)
-- [JSON Export](#-json-export)
-- [Project Structure](#-project-structure)
-- [Engineering Concepts Demonstrated](#-engineering-concepts-demonstrated)
-- [Future Enhancements](#-future-enhancements)
-- [Author](#-author)
-- [License](#-license)
+* [Executive Summary](#-executive-summary)
+* [Key Features](#-key-features)
+* [Technology Stack](#-technology-stack)
+* [Architecture Overview](#-architecture-overview)
+* [Concurrency Design](#-concurrency-design)
+* [Installation](#-installation)
+* [Build Instructions](#-build-instructions)
+* [Usage Guide](#-usage-guide)
+* [Example Output](#-example-output)
+* [Benchmark Mode](#-benchmark-mode)
+* [JSON Export](#-json-export)
+* [Project Structure](#-project-structure)
+* [Engineering Concepts Demonstrated](#-engineering-concepts-demonstrated)
+* [Industry Relevance](#-industry-relevance)
+* [Future Enhancements](#-future-enhancements)
+* [Author](#-author)
+* [License](#-license)
 
 ---
 
@@ -40,13 +41,13 @@ LogStreamX processes large log files using multithreaded parallelism to maximize
 
 It implements:
 
-- Thread-local aggregation
-- Merge-phase result reduction
-- Hardware concurrency detection
-- Benchmark scaling mode
-- Top-N IP ranking
-- JSON export support
-- Optimized compilation with `-O2`
+* Thread-local aggregation
+* Merge-phase result reduction
+* Hardware concurrency detection
+* Benchmark scaling mode
+* Top-N IP ranking
+* JSON export support
+* Optimized compilation with `-O2`
 
 This project demonstrates production-oriented systems programming techniques in C++.
 
@@ -54,32 +55,32 @@ This project demonstrates production-oriented systems programming techniques in 
 
 # 🚀 Key Features
 
-✔ Multithreaded log processing  
-✔ Automatic CPU core detection  
-✔ Parallel workload partitioning  
-✔ Thread-local result aggregation  
-✔ Merge-phase reduction  
-✔ Top-N IP ranking  
-✔ Benchmark scaling mode  
-✔ JSON export support  
-✔ CLI-based execution  
-✔ Optimized build configuration  
+* ✔ Multithreaded log processing
+* ✔ Automatic CPU core detection
+* ✔ Parallel workload partitioning
+* ✔ Thread-local result aggregation
+* ✔ Merge-phase reduction
+* ✔ Top-N IP ranking
+* ✔ Benchmark scaling mode
+* ✔ JSON export support
+* ✔ CLI-based execution
+* ✔ Optimized build configuration
 
 ---
 
 # 🧰 Technology Stack
 
-| Technology | Purpose |
-|------------|----------|
-| C++17 | Core programming language |
-| STL | Data structures and algorithms |
-| `std::thread` | Multithreading |
-| `std::unordered_map` | Fast hash-based aggregation |
-| `std::chrono` | Performance benchmarking |
-| `std::thread::hardware_concurrency()` | CPU core detection |
-| Ubuntu 22.04 | Development environment |
-| g++ | Compilation |
-| `-O2` | Compiler optimization |
+| Technology                            | Purpose                        |
+| ------------------------------------- | ------------------------------ |
+| C++17                                 | Core programming language      |
+| STL                                   | Data structures and algorithms |
+| `std::thread`                         | Multithreading                 |
+| `std::unordered_map`                  | Fast hash-based aggregation    |
+| `std::chrono`                         | Performance benchmarking       |
+| `std::thread::hardware_concurrency()` | CPU core detection             |
+| Ubuntu 22.04                          | Development environment        |
+| g++                                   | Compilation                    |
+| `-O2`                                 | Compiler optimization          |
 
 ---
 
@@ -91,8 +92,9 @@ LogStreamX follows a scalable parallel processing model:
 2. Divide workload into chunks
 3. Spawn worker threads
 4. Each thread:
-   - Parses log entries
-   - Aggregates results locally
+
+   * Parses log entries
+   * Aggregates results locally
 5. Merge all thread results
 6. Output analytics and performance data
 
@@ -102,19 +104,17 @@ This mirrors MapReduce-style processing patterns used in distributed systems.
 
 # ⚙️ Concurrency Design
 
-Unlike naive multithreaded implementations, LogStreamX:
+LogStreamX avoids global mutex bottlenecks by:
 
-- Avoids global mutex bottlenecks
-- Uses thread-local aggregation
-- Performs a controlled merge phase
-
-This significantly reduces lock contention and improves scalability.
+* Using **thread-local aggregation**
+* Performing a **single merge phase**
+* Eliminating per-entry locking
 
 ### Why This Matters
 
-Locking per log entry kills performance.
+Locking per log entry significantly reduces performance.
 
-LogStreamX processes chunks independently and merges once — a production-level concurrency strategy.
+By processing chunks independently and merging once, LogStreamX minimizes contention and improves scalability.
 
 ---
 
@@ -137,49 +137,48 @@ g++ -std=c++17 src/*.cpp -Iinclude -pthread -O2 -o logstreamx
 
 ### Explanation
 
-- `-std=c++17` → Modern C++ standard
-- `-Iinclude` → Header file directory
-- `-pthread` → Enable multithreading
-- `-O2` → Compiler optimization
-- `-o logstreamx` → Output executable
+* `-std=c++17` → Modern C++ standard
+* `-Iinclude` → Header directory
+* `-pthread` → Enable multithreading
+* `-O2` → Compiler optimization
+* `-o logstreamx` → Output executable
 
 ---
 
 # 🚀 Usage Guide
 
-### Standard Execution
+## Standard Execution
+
+```bash
+./logstreamx <logfile> [threads] [topN]
+```
+
+### Example
 
 ```bash
 ./logstreamx sample.log 4 3
 ```
 
-Arguments:
+* `sample.log` → Input file
+* `4` → Number of threads
+* `3` → Display top 3 IP addresses
 
-```
-<logfile> [threads] [topN]
+If thread count is omitted, default behavior is used.
+
+---
+
+# 📊 Benchmark Mode
+
+Run scaling performance test:
+
+```bash
+./logstreamx <logfile> --benchmark
 ```
 
 Example:
 
-```
-./logstreamx sample.log 8 5
-```
-
-- 8 threads
-- Top 5 IP addresses displayed
-
----
-
-# Output
-<img width="960" height="1020" alt="Screenshot 2026-03-02 172114" src="https://github.com/user-attachments/assets/13e1d801-aa88-4160-9451-8911e7d92cdc" />
-
----
-# 📊 Benchmark Mode
-
-Measure scaling performance:
-
 ```bash
-./logstreamx sample.log --benchmark
+./logstreamx big.log --benchmark
 ```
 
 This runs the analyzer from:
@@ -188,27 +187,43 @@ This runs the analyzer from:
 1 thread → N CPU cores
 ```
 
-Outputs execution time per thread count.
-
-This demonstrates scalability and parallel efficiency.
+It outputs execution time for each thread count, demonstrating scalability and parallel efficiency.
 
 ---
 
 # 📤 JSON Export
 
-To extend functionality, LogStreamX supports structured JSON export.
+Export aggregated results to a JSON file:
 
-Example future usage:
-
+```bash
+./logstreamx <logfile> <threads> <topN> --export results.json
 ```
-./logstreamx sample.log 8 5 --export results.json
+
+Example:
+
+```bash
+./logstreamx sample.log 4 5 --export results.json
 ```
 
 This enables integration with:
 
-- Monitoring systems
-- Data pipelines
-- Analytics dashboards
+* Monitoring systems
+* Data pipelines
+* Analytics dashboards
+
+---
+
+# 📸 Example Output
+
+```
+Top 3 IP Addresses:
+192.168.1.1 -> 24567
+10.0.0.2    -> 19845
+172.16.0.3  -> 11234
+
+Execution Time: 0.0710813 seconds
+```
+<img width="960" height="1020" alt="Screenshot 2026-03-02 172114" src="https://github.com/user-attachments/assets/f60a862f-8e8f-4370-994b-52498c662b3b" />
 
 ---
 
@@ -232,41 +247,41 @@ LogStreamX/
 
 # 🔬 Engineering Concepts Demonstrated
 
-- Multithreading in C++
-- Parallel workload partitioning
-- Thread-local aggregation
-- Merge-phase reduction
-- Hash-based frequency analysis
-- CPU-aware scaling
-- Performance benchmarking
-- CLI tool architecture
-- Optimized compilation strategies
+* Multithreading in C++
+* Parallel workload partitioning
+* Thread-local aggregation
+* Merge-phase reduction
+* Hash-based frequency analysis
+* CPU-aware scaling
+* Performance benchmarking
+* CLI tool architecture
+* Optimized compilation strategies
 
 ---
 
 # 🏢 Industry Relevance
 
-LogStreamX mirrors core ideas used in:
+LogStreamX mirrors techniques used in:
 
-- Log aggregation pipelines
-- DevOps tooling
-- Backend observability systems
-- Security monitoring (SIEM systems)
-- Distributed data preprocessing
-- Cloud infrastructure analytics
+* Log aggregation pipelines
+* DevOps tooling
+* Backend observability systems
+* Security monitoring (SIEM systems)
+* Distributed preprocessing systems
+* Cloud infrastructure analytics
 
 ---
 
 # 🚀 Future Enhancements
 
-- Thread pool implementation
-- Streaming file processing (no full memory load)
-- Memory-mapped file support
-- Lock-free data structures
-- CMake build system
-- Docker containerization
-- GitHub Actions CI
-- Real-time monitoring mode
+* Thread pool implementation
+* Streaming file processing (no full memory load)
+* Memory-mapped file support
+* Lock-free data structures
+* CMake build system
+* Docker containerization
+* GitHub Actions CI
+* Real-time monitoring mode
 
 ---
 
@@ -279,3 +294,6 @@ Katlego
 # 📜 License
 
 MIT License
+
+---
+
